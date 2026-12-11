@@ -30,3 +30,15 @@ export type RunData = {
     runs: number,
     avg_time: number,
 }
+
+export type Enemies = {
+    enemy_name: string,
+    death_count: number,
+}
+
+export const DISPLAY_OPTION = Object.freeze({
+    GENERAL: "General",
+    ENEMIES: "Enemies",
+    CARD_DETAILS: "Card Details",
+    RUN_DETAILS: "Run Details"
+})

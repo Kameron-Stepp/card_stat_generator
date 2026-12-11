@@ -8,6 +8,15 @@ import sqlite3 as s
 from pathlib import Path
 import json
 
+
+def run_cards_to_file(cards, run_file_name):
+    file_location = Path(__file__).parent / "run_card_files" / run_file_name
+    with open(file_location, 'w',encoding='utf-8') as f:
+        filtered_cards = []
+        for card in cards:
+            if card["picked"]: filtered_cards.append(card['name'].replace("CARD.", "").replace("_", ""))
+        json.dump(filtered_cards, f, indent=4)
+
 # Establish Arguments
 parser = argparse.ArgumentParser(description="Slay the Spire 2 Data exporter")
 parser.add_argument("folder", help="Folder path that contains all of the Slay the Spire 2 run save data", type=str)
@@ -57,7 +66,9 @@ if not args.test:
             json_data = json.load(f)
 
         if len(json_data["players"]) == 1:
-            insert_run_data(parse_file_json(json_data))
+            file_data = parse_file_json(json_data)
+            insert_run_data(file_data, file_path)
+            run_cards_to_file(file_data["cards"], file_path.with_suffix('.json').name)
 
             # Only mark it as handled after successful processing
             cur.execute("""
@@ -78,3 +89,6 @@ else:
             insert_run_data(parse_file_json(json_data))
             end = t.time()
             print(str(end - start) + " ")
+
+
+

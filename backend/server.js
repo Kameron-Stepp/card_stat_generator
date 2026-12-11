@@ -1,6 +1,7 @@
 const express = require('express')
 const sqlite = require('better-sqlite3')
 const cors = require('cors')
+const fs = require('fs')
 const path = require('path')
 
 const app = express()
@@ -67,17 +68,39 @@ app.get("/:character/runs/stats", (req, res) => {
         const stats = db.prepare(sql).get(character)
         res.json(stats)
 
-    } catch {
+    } catch  (err) {
         console.error(err);
         res.status(500).json({ error: err.message });
     }
+})
+
+app.get("/runs/:runId", (req, res) => {
+    const runId = req.params.runId
+
+    const filePath = path.join(__dirname, "run_card_files", `${runId}.json`);
+
+    if (!fs.existsSync(filePath)) {
+        return res.status(404).json({
+            error: "Card file not found"
+        });}
+
+    try {
+        const data = fs.readFileSync(filePath, "utf-8")
+        res.json(JSON.parse(data))
+    } catch (err) {
+        console.error(err)
+        res.status(500).json({
+            error: "Could not read card file"
+        })
+    }
+    
 })
 
 app.get("/:character/enemies", (req, res) => {
     const character = req.params.character
 
     const sql =  `
-    SELECT * FROM enemy_deaths
+    SELECT enemy_name, death_count FROM enemy_deaths
     JOIN characters
     ON characters.id = enemy_deaths.character_id
     WHERE characters.name = ?
@@ -120,7 +143,7 @@ app.get("/:card", (req, res) => {
     try {
         const found_card = db.prepare(sql).get(card)
         res.json(found_card)
-    } catch {
+    } catch (err) {
         console.error(err);
         res.status(500).json({ error: err.message });
     }
