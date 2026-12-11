@@ -215,6 +215,11 @@
     padding: var(--gap-sm) var(--gap-md);
 }
 
+#enemies {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr );
+}
+
 .win {
     color: lightgreen;
 }

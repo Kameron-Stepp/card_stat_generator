@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import React, { useState } from 'react'
 import CharacterCard from './CharacterCard'
 import './Header.css'
 import { DISPLAY_OPTION, type Character } from './helpers/typing'
@@ -10,12 +10,11 @@ type HeaderProps = {
     setSelectedCard: React.Dispatch<React.SetStateAction<string>>,
     setSelectedCharacter: React.Dispatch<React.SetStateAction<Character>>
     setSearch: React.Dispatch<React.SetStateAction<string>>,
+    setDisplayOption: React.Dispatch<React.SetStateAction<string>>,
+    displayOption: String
 }
 
-export default function Header({characters, selectedCharacterName, setSelectedCharacter, setSelectedCard, setSearch}: HeaderProps) {
-    let text_color = 'white'
-    const [displayOption, setDisplayOption] = useState<string>(DISPLAY_OPTION.GENERAL)
-
+export default function Header({characters, selectedCharacterName, setSelectedCharacter, setSelectedCard, setSearch, displayOption, setDisplayOption}: HeaderProps) {
     return (
         <>
             <img src='spire_assets/background/logo.webp'/>

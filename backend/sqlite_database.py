@@ -28,6 +28,7 @@ def create_database(db_path=DATABASE):
         floor_reached INTEGER NOT NULL,
         run_time_seconds INTEGER NOT NULL,
         ascension INTEGER NOT NULL,
+        file_name TEXT NOT NULL,
 
         FOREIGN KEY(character_id)
             REFERENCES characters(id)
@@ -109,22 +110,22 @@ def create_database(db_path=DATABASE):
     conn.commit()
     conn.close()
 
-def insert_run_data(data, db_path=DATABASE):
+def insert_run_data(data, file_name, db_path=DATABASE):
     con = sqlite3.connect(db_path)
     cur = con.cursor()
-    _store_run_data(data, cur)
+    _store_run_data(data, cur, file_name)
     _store_enemy_death(data, cur)
     _store_card_stats(data, cur) #This is done but need to populate table first
 
     con.commit()
     con.close()
 
-def _store_run_data(data, cursor: sqlite3.Cursor):
+def _store_run_data(data, cursor: sqlite3.Cursor, file_name: str):
     id = _get_character_id(data["character_name"], cursor)
     cursor.execute("""
-        INSERT INTO runs (character_id, floor_reached, run_time_seconds, ascension, won)
-        VALUES (?, ?, ?, ?, ?)
-         """, (id, data["floor_reached"], data["run_time_sec"], data["ascension"], data["won"]))
+        INSERT INTO runs (character_id, floor_reached, run_time_seconds, ascension, won, file_name)
+        VALUES (?, ?, ?, ?, ?, ?)
+         """, (id, data["floor_reached"], data["run_time_sec"], data["ascension"], data["won"], file_name.stem))
     
 def _store_enemy_death(data, cursor:sqlite3.Cursor):
     # Get the enemy name and character id related to the death

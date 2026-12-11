@@ -1,3 +1,5 @@
+from pathlib import Path
+
 
 # Takes the Json data of a Slay the Spire 2 run history file and 
 # reads the data into variables. It will return a dictionary containing each decoded value
@@ -30,7 +32,6 @@ def parse_file_json(data):
                         "name": card["id"],
                         "picked": True,
                         })
-
 
     run_data = {
         "character_name": character_name,
